@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Abdulwahab Hussein</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Machine learning for chemistry: chirality, retrosynthesis and molecular simulation. Erasmus Mundus ChEMoinformatics+ master's student at the University of Strasbourg.">
+<meta name="author" content="Abdulwahab Hussein">
+<meta property="og:type" content="profile">
+<meta property="og:title" content="Abdulwahab Hussein">
+<meta property="og:description" content="Machine learning for chemistry: chirality, retrosynthesis and molecular simulation.">
+<meta property="og:url" content="https://abdulwahab-12.github.io/">
+<meta property="og:image" content="https://abdulwahab-12.github.io/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/mona-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Person","name":"Abdulwahab Hussein","url":"https://abdulwahab-12.github.io/","email":"mailto:AbdulwahabHussein005@gmail.com","affiliation":{"@type":"CollegeOrUniversity","name":"Université de Strasbourg"},"alumniOf":{"@type":"CollegeOrUniversity","name":"Ain Shams University"},"knowsAbout":["Chemoinformatics","Chirality","Retrosynthesis","Molecular dynamics"],"sameAs":["https://github.com/Abdulwahab-12","https://www.linkedin.com/in/abdulwahab-hussein-a74705284/"]}
+</script>
+</head>
+<body>
+<a class="skip" href="#papers">Skip to the papers</a>
+
+<header class="hero" id="top">
+  <nav aria-label="Sections">
+    <a href="#papers">Papers</a>
+    <a href="#projects">Projects</a>
+    <a href="#background">Background</a>
+    <a href="#contact">Contact</a>
+  </nav>
+
+  <div class="hand-a">
+    <h1>Abdulwahab Hussein</h1>
+    <p>I trained as a pharmacist in Cairo. Now I work on machine learning for chemistry: telling mirror-image molecules apart, and planning how to synthesize molecules. I am in the second year of the Erasmus Mundus ChEMoinformatics+ master’s, at the University of Strasbourg.</p>
+    <p class="links"><a href="mailto:AbdulwahabHussein005@gmail.com">Email me</a> <a href="https://github.com/Abdulwahab-12">GitHub</a> <a href="https://www.linkedin.com/in/abdulwahab-hussein-a74705284/">LinkedIn</a></p>
+  </div>
+
+  <div class="hand-b">
+    <img class="arabic" src="name-thuluth.svg" alt="عبدالوهاب حسين" lang="ar" width="8934" height="2172">
+    <p>Turn one molecule and its mirror image turns too, but the two never match. The bars are the 165 descriptors from our chirality paper, computed in your browser. In the mirror, every one of them changes sign.</p>
+    <p id="fact" class="fact">The S form of ibuprofen is the one that relieves pain. Most tablets contain both.</p>
+  </div>
+
+  <div class="stage">
+    <canvas id="mirror" role="img" aria-label="A drug molecule on the left and its mirror image on the right, each with 165 descriptor bars below it. The bars of the mirror image have the opposite sign."></canvas>
+  </div>
+
+  <form class="controls" aria-label="Molecule and descriptor" onsubmit="return false">
+    <fieldset id="mol-set">
+      <legend>Molecule</legend>
+      <label><input type="radio" name="mol" value="0" checked><span>Ibuprofen</span></label>
+      <label><input type="radio" name="mol" value="1"><span>Propranolol</span></label>
+      <label><input type="radio" name="mol" value="2"><span>Tryptophan</span></label>
+      <label><input type="radio" name="mol" value="3"><span>Thalidomide</span></label>
+    </fieldset>
+    <fieldset id="ball-set">
+      <legend>Bonds counted from the stereocentre</legend>
+      <label><input type="radio" name="ball" value="1" checked><span>1</span></label>
+      <label><input type="radio" name="ball" value="2"><span>2</span></label>
+      <label><input type="radio" name="ball" value="3"><span>3</span></label>
+      <label><input type="radio" name="ball" value="99"><span>All</span></label>
+    </fieldset>
+    <div class="pick">
+      <label for="desc">Descriptor <output id="desc-no" for="desc">1</output> of 165</label>
+      <input id="desc" type="range" min="1" max="165" value="1">
+      <p id="desc-text" aria-live="polite">Three atomic properties, one number.</p>
+    </div>
+    <button type="button" id="spin" aria-pressed="false">Stop turning</button>
+  </form>
+</header>
+
+<main>
+<section id="papers">
+  <h2>Papers</h2>
+
+  <article class="paper">
+    <div class="words">
+      <h3>Taming the 8-Billion-Parameter Model on a Low-Cost GPU Card for Retrosynthesis</h3>
+      <p class="cite"><b>Abdulwahab Hussein</b> and Igor V. Tetko<br><i>Informatics</i> 2026, 13(12), 217</p>
+      <p>RetroDFM-R is a language model that reasons backwards from a molecule to the reactants that could make it. In its original 16-bit form it peaks at 16 GiB of graphics memory. I wanted to run it on my own laptop, and it would not load.</p>
+      <p>So we stored its weights in 8 or 4 bits and tested every version on the same 5,005 reactions. The 4-bit NF4 version halves the memory and runs on an RTX 2080 Ti. Its first answer is correct about two percentage points less often.</p>
+      <p>When the model gives many ranked answers instead of one, NF4 is level with the original from the top three onwards.</p>
+      <p class="links"><a href="https://doi.org/10.3390/informatics13120217">Read the paper</a> <a href="https://github.com/Abdulwahab-12/retro-quantbench">Code and predictions</a></p>
+    </div>
+
+    <div class="figure">
+      <fieldset id="card-set" class="choice">
+        <legend>Which card do you have?</legend>
+        <label><input type="radio" name="card" value="2070"><span>RTX 2070, 8 GB</span></label>
+        <label><input type="radio" name="card" value="2080ti" checked><span>RTX 2080 Ti, 11 GB</span></label>
+        <label><input type="radio" name="card" value="5090"><span>RTX 5090, 32 GB</span></label>
+      </fieldset>
+
+      <table id="fit" style="--card:11">
+        <caption>One answer per molecule. Choose a version to compare it with the original below.</caption>
+        <thead><tr><th scope="col">Version</th><th scope="col">Peak memory</th><th scope="col">First answer right</th><th scope="col">Time per molecule</th></tr></thead>
+        <tbody>
+          <tr data-v="bf16"><th scope="row">Original, 16-bit</th><td class="mem"><i style="--gib:16.1"></i><span>16.1 GiB</span></td><td class="acc">59.8%</td><td class="sec">Does not fit</td></tr>
+          <tr data-v="int8_ao"><th scope="row"><button type="button">8-bit integer</button></th><td class="mem"><i style="--gib:9.6"></i><span>9.6 GiB</span></td><td class="acc">60.0%</td><td class="sec">40.7 s</td></tr>
+          <tr data-v="nf4"><th scope="row"><button type="button" aria-pressed="true">4-bit NF4</button></th><td class="mem"><i style="--gib:7.9"></i><span>7.9 GiB</span></td><td class="acc">57.7%</td><td class="sec">18.0 s</td></tr>
+          <tr data-v="nf4dq"><th scope="row"><button type="button">4-bit NF4, double</button></th><td class="mem"><i style="--gib:7.8"></i><span>7.8 GiB</span></td><td class="acc">57.9%</td><td class="sec">18.4 s</td></tr>
+          <tr data-v="fp4"><th scope="row"><button type="button">4-bit FP4</button></th><td class="mem"><i style="--gib:7.9"></i><span>7.9 GiB</span></td><td class="acc">55.6%</td><td class="sec">18.3 s</td></tr>
+        </tbody>
+      </table>
+
+      <div class="diff">
+        <h4 id="diff-title">4-bit NF4 against the original, many ranked answers</h4>
+        <svg id="diff" role="img" aria-labelledby="diff-title diff-note"></svg>
+        <p id="diff-note" class="note">Change in accuracy in percentage points, with 95% intervals, on 5,005 reactions. Peak memory was measured on the RTX 5090. Times are without compilation.</p>
+      </div>
+    </div>
+  </article>
+
+  <article class="paper flip">
+    <div class="words">
+      <h3>Chiral atom-centered scalar triple products for predicting enantiomer elution order in HPLC</h3>
+      <p class="cite">Alexandre V. Costa, <b>Abdulwahab Hussein</b> and João Aires-de-Sousa<br><i>Journal of Computer-Aided Molecular Design</i> 2026, 40, 204</p>
+      <p>Two mirror-image molecules leave a chiral column at different times. To predict which one comes out first, a model needs descriptors that can tell left from right. Most cannot.</p>
+      <p>The descriptors in this paper sit on the stereocentre itself and look only at the atoms around it. I built ChiralDescriptorCalculator, a desktop app that lets chemists use them on their own data without writing code.</p>
+      <p class="links"><a href="https://doi.org/10.1007/s10822-026-00914-2">Read the paper</a> <a href="https://github.com/Abdulwahab-12/ChiralDescriptorCalculator">Get the app</a> <a href="#top">Try it on the molecules above</a></p>
+    </div>
+
+    <div class="figure formula">
+      <math display="block" aria-label="STP equals M1 cross M2, dot M3, divided by the product of the three lengths to the power two thirds">
+        <mrow><mi mathvariant="normal">STP</mi><mo>=</mo>
+        <mfrac>
+          <mrow><mo stretchy="false">(</mo><msub><mi mathvariant="normal">𝐌</mi><mn>1</mn></msub><mo>×</mo><msub><mi mathvariant="normal">𝐌</mi><mn>2</mn></msub><mo stretchy="false">)</mo><mo>·</mo><msub><mi mathvariant="normal">𝐌</mi><mn>3</mn></msub></mrow>
+          <msup><mrow><mo stretchy="false">(</mo><mo stretchy="false" lspace="0" rspace="0">|</mo><msub><mi mathvariant="normal">𝐌</mi><mn>1</mn></msub><mo stretchy="false" lspace="0" rspace="0">|</mo><mspace width="0.18em"/><mo stretchy="false" lspace="0" rspace="0">|</mo><msub><mi mathvariant="normal">𝐌</mi><mn>2</mn></msub><mo stretchy="false" lspace="0" rspace="0">|</mo><mspace width="0.18em"/><mo stretchy="false" lspace="0" rspace="0">|</mo><msub><mi mathvariant="normal">𝐌</mi><mn>3</mn></msub><mo stretchy="false" lspace="0" rspace="0">|</mo><mo stretchy="false">)</mo></mrow><mrow><mn>2</mn><mo lspace="0" rspace="0">/</mo><mn>3</mn></mrow></msup>
+        </mfrac></mrow>
+      </math>
+      <p>Each <b>M</b> adds up the positions of the atoms around the stereocentre, weighted by one atomic property such as charge or polarizability. Eleven properties, taken three at a time, give 165 numbers.</p>
+      <dl>
+        <div><dt>77 to 100%</dt><dd>accuracy on unseen test sets, across four published HPLC data sets</dd></div>
+        <div><dt>1 bond</dt><dd>from the stereocentre is all the best descriptors looked at</dd></div>
+      </dl>
+      <p>They also did better than Morgan fingerprints on molecules that look unlike the training set.</p>
+    </div>
+  </article>
+</section>
+
+<section id="projects">
+  <h2>Projects</h2>
+
+  <article class="paper">
+    <div class="words">
+      <h3>What a KRAS pocket does when GDP leaves</h3>
+      <p>KRAS is one of the proteins most often mutated in cancer. I simulated it for 100 ns in GROMACS, once with GDP bound and once without (PDB 4OBE, CHARMM36m).</p>
+      <p>With GDP, the pocket between Switch I and Switch II is open in 87 of 101 snapshots. Without GDP it is closed in 88 of 101, and Switch I moves about three and a half times as much.</p>
+      <p>This is one run of each state, so treat it as a first look.</p>
+      <p class="links"><a href="https://github.com/Abdulwahab-12/pockets_kras_assessment">Inputs, data and analysis</a></p>
+    </div>
+    <div class="figure">
+      <fieldset id="kras-set" class="choice">
+        <legend>Show</legend>
+        <label><input type="radio" name="kras" value="pocket" checked><span>Pocket volume over time</span></label>
+        <label><input type="radio" name="kras" value="flex"><span>Movement of each residue</span></label>
+      </fieldset>
+      <p class="key"><span class="k1">With GDP</span> <span class="k2">Without GDP</span></p>
+      <svg id="kras" tabindex="0" role="img" aria-label="Line chart comparing KRAS with and without GDP. Use the left and right arrow keys to read values."></svg>
+      <p id="kras-read" class="note" aria-live="polite">Move over the chart to read a value.</p>
+    </div>
+  </article>
+
+  <div class="github">
+    <h3>On GitHub</h3>
+    <p id="repo-state" class="note">As of 25 December 2026.</p>
+    <ul id="repos">
+      <li data-repo="retro-quantbench"><a href="https://github.com/Abdulwahab-12/retro-quantbench">retro-quantbench</a><p>Code, predictions and energy logs for the retrosynthesis paper. One command rebuilds the accuracy tables without a GPU.</p><span>Python, updated 3 December 2026</span></li>
+      <li data-repo="ChiralDescriptorCalculator"><a href="https://github.com/Abdulwahab-12/ChiralDescriptorCalculator">ChiralDescriptorCalculator</a><p>Desktop app for chiral descriptors: draws 3D structures from SMILES, trains random forests and decision trees, and never splits a mirror-image pair between training and testing.</p><span>Python, updated 1 September 2026</span></li>
+      <li data-repo="pockets_kras_assessment"><a href="https://github.com/Abdulwahab-12/pockets_kras_assessment">pockets_kras_assessment</a><p>The KRAS simulations above: GROMACS inputs, fpocket and mdpocket results, and the notebook that compares the two states.</p><span>Jupyter Notebook, updated 8 March 2026</span></li>
+    </ul>
+  </div>
+</section>
+
+<section id="background">
+  <h2>Background</h2>
+  <p class="lead">I have worked at a pharmacy counter, in a teaching lab and at a synthesis bench.</p>
+  <div class="years" aria-hidden="true"><span>2018</span><span>2028</span></div>
+  <ol id="path">
+    <li style="--a:2027.08;--b:2027.58" class="next"><h3>Master’s thesis with Igor Tetko, Helmholtz Munich</h3><p>Comparing machine learning methods for predicting chemical reactions on the same data.</p><time>February to July 2027</time></li>
+    <li style="--a:2026.67;--b:2027.0"><h3>Second year of ChEMoinformatics+, University of Strasbourg</h3><p>Molecular dynamics, free-energy calculations, structure-based drug design, data mining. For one course I ran CHARMM simulations of the NCp7 zinc finger and its H44A mutant.</p><time>Since September 2026</time></li>
+    <li style="--a:2026.5;--b:2027.0"><h3>Research intern with Igor Tetko, Helmholtz Munich</h3><p>Retrosynthesis models on cheaper graphics cards. This became the <i>Informatics</i> paper.</p><time>Since July 2026, now remote</time></li>
+    <li style="--a:2026.0;--b:2026.25"><h3>Organic synthesis with Paula S. Branco, NOVA FCT Lisbon</h3><p>Made pyridinium phenolate zwitterions by Suzuki coupling, as redox mediators for flow batteries.</p><time>January to March 2026</time></li>
+    <li style="--a:2025.67;--b:2026.5"><h3>First year of ChEMoinformatics+, NOVA FCT Lisbon</h3><p>Research project with João Aires-de-Sousa on chirality. Erasmus Mundus scholarship, and the highest average among the programme’s students that year.</p><time>September 2025 to June 2026</time></li>
+    <li style="--a:2024.08;--b:2025.75"><h3>Research and teaching assistant, Ain Shams University, Cairo</h3><p>Taught practical classes in pharmaceutical chemistry and ran reactions for my supervisors’ research.</p><time>February 2024 to September 2025</time></li>
+    <li style="--a:2023.5;--b:2024.16"><h3>Community pharmacist, Cairo</h3><p>Counselling patients, dispensing, checking for drug interactions.</p><time>July 2023 to February 2024</time></li>
+    <li style="--a:2018.67;--b:2023.5"><h3>BSc in Pharmacy, Ain Shams University, Cairo</h3><p>Excellent with Honor, ranked 22nd of 600.</p><time>September 2018 to June 2023</time></li>
+  </ol>
+  <div class="skills">
+    <div><h3>Machine learning and code</h3><p>Python, PyTorch, TensorFlow, scikit-learn, RDKit, PyQt6, SQL, Bash, Docker and Singularity, model quantization with bitsandbytes and TorchAO. IBM AI Engineering certificate, 2025.</p></div>
+    <div><h3>Simulation and modelling</h3><p>GROMACS, CHARMM, OpenMM, VMD, fpocket, Gaussian, AutoDock Vina, MOE, KNIME, QSAR.</p></div>
+    <div><h3>At the bench</h3><p>Multistep organic synthesis, NMR assignment in 1D and 2D, reading gas chromatograms.</p></div>
+    <div><h3>Languages</h3><p>Arabic (native), English (C1), German (C1).</p></div>
+  </div>
+</section>
+</main>
+
+<footer id="contact">
+  <div>
+    <h2>Contact</h2>
+    <p>I am looking for a PhD position from autumn 2027. I am interested in machine learning for chemical reactions, selectivity and molecular dynamics, in computational chemistry, and in drug discovery. Some lab work would be a plus.</p>
+  </div>
+  <address>
+    <a href="mailto:AbdulwahabHussein005@gmail.com">AbdulwahabHussein005@gmail.com</a>
+    <a href="https://www.linkedin.com/in/abdulwahab-hussein-a74705284/">LinkedIn</a>
+    <a href="https://github.com/Abdulwahab-12">GitHub</a>
+  </address>
+</footer>
+
+<script src="data/molecules.js"></script>
+<script src="data/quant.js"></script>
+<script src="data/kras.js"></script>
+<script src="js/mirror.js"></script>
+<script src="js/quant.js"></script>
+<script src="js/kras.js"></script>
+<script src="js/github.js"></script>
+</body>
+</html>
